@@ -1,34 +1,120 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Oscar R. Reyes — Personal Website
+
+Personal portfolio and interactive experiments, built with Next.js. Live at **[oscarreyes.me](https://www.oscarreyes.me/)**.
+
+The site is a minimal landing page with links to work and writing, plus a growing collection of demos that explore observability, AI, and developer tooling.
+
+## Features
+
+- **Portfolio home** — Name, role, and tech focus with links to [LinkedIn](https://www.linkedin.com/in/oscar-rreyes/), [GitHub](https://github.com/xoscar), [Medium](https://medium.com/@oscar-reyes), and resume.
+- **Experiments lab** — Standalone demos under `/experiments`, each exploring a specific idea in depth.
+- **Explain My Trace** — Upload a Jaeger or Tempo OpenTelemetry trace and get a human-readable breakdown: service map, detected errors, stack traces, and insights. Powered by [`@oscar-js/explain-my-trace`](https://www.npmjs.com/package/@oscar-js/explain-my-trace) and OpenAI.
+
+## Tech Stack
+
+| Layer | Tools |
+| --- | --- |
+| Framework | [Next.js 15](https://nextjs.org/) (App Router) |
+| UI | React 18, SCSS Modules |
+| Data fetching | [TanStack React Query](https://tanstack.com/query) |
+| Observability demo | OpenTelemetry, Jaeger, Tempo |
+| Testing | [Playwright](https://playwright.dev/) |
+| Runtime | Node.js 24+ |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js **24.x** (see `.node-version`)
+- An [OpenAI API key](https://platform.openai.com/) — required for the Explain My Trace experiment
+
+### Install and run
+
+```bash
+git clone https://github.com/xoscar/website.git
+cd website
+npm install
+```
+
+Copy the environment template and add your API key:
+
+```bash
+cp .env.template .env
+# Edit .env and set OPENAI_API_KEY
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The home page is at `/`, experiments at `/experiments`, and Explain My Trace at `/experiments/explain-my-trace`.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run test:e2e` | Run Playwright tests (defaults to production) |
+| `npm run test:e2e:ui` | Playwright interactive UI |
+| `npm run test:e2e:headed` | Playwright with visible browser |
+| `npm run test:e2e:report` | Open the HTML test report |
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## Project Structure
 
-## Learn More
+```
+app/
+  page.tsx                          # Portfolio home
+  layout.tsx                        # Root layout, fonts, React Query provider
+  trace/route.ts                    # API route — trace explanation
+  experiments/
+    page.tsx                        # Experiments index
+    explain-my-trace/page.tsx       # Explain My Trace demo
+components/
+  DragAndDrop/                      # File upload for trace JSON
+  Explanation/                      # Rendered trace analysis
+  Select/                           # Vendor format picker (Jaeger / Tempo)
+  ReactQueryProvider/               # Client-side query client
+gateways/
+  Trace.gateway.ts                  # Client → /trace API
+  Slack.gateway.ts                  # Optional Slack webhook helper
+e2e/                                # Playwright end-to-end tests
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Testing
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+E2E tests run against production by default (`https://www.oscarreyes.me/`). To test locally:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+```bash
+BASE_URL=http://localhost:3000 npm run test:e2e
+```
 
-## Deploy on Vercel
+Or uncomment the `webServer` block in `playwright.config.ts` to start the dev server automatically. See [`e2e/README.md`](e2e/README.md) for full details.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Environment Variables
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+| Variable | Required | Description |
+| --- | --- | --- |
+| `OPENAI_API_KEY` | Yes (for Explain My Trace) | OpenAI API key for trace analysis |
+| `SLACK_WEBHOOK` | No | Slack incoming webhook URL |
+
+## Deployment
+
+The site is deployed on [Vercel](https://vercel.com/). Set `OPENAI_API_KEY` in your project environment variables before deploying — the Explain My Trace API route depends on it.
+
+```bash
+npm run build
+npm run start
+```
+
+## Author
+
+**Oscar R. Reyes** — Fullstack Lead Software Engineer
+
+- Website: [oscarreyes.me](https://www.oscarreyes.me/)
+- GitHub: [@xoscar](https://github.com/xoscar)
+- LinkedIn: [oscar-rreyes](https://www.linkedin.com/in/oscar-rreyes/)
