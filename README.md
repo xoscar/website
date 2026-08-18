@@ -118,3 +118,7 @@ npm run start
 - Website: [oscarreyes.me](https://www.oscarreyes.me/)
 - GitHub: [@xoscar](https://github.com/xoscar)
 - LinkedIn: [oscar-rreyes](https://www.linkedin.com/in/oscar-rreyes/)
+
+## Extra
+
+Lorem ipsum — just a random line.
